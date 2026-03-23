@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>LocalStorage Example</title>
+</head>
+<body>
+
+<h2>Нэр хадгалах жишээ</h2>
+
+<input type="text" id="nameInput" placeholder="Нэрээ бич">
+<button onclick="saveName()">Хадгалах</button>
+<button onclick="loadName()">Унших</button>
+
+<p id="result"></p>
+
+<script>
+
+function saveName() {
+    let name = document.getElementById("nameInput").value;
+
+    localStorage.setItem("username", name);
+
+    alert("Нэр хадгалагдлаа!");
+}
+
+function loadName() {
+    let savedName = localStorage.getItem("username");
+
+    document.getElementById("result").innerText =
+        "Хадгалсан нэр: " + savedName;
+}
+
+</script>
+
+</body>
+</html>
